@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # <div align="center">lakshmiworld</div>
 
 ### <div align="center">Enterprise-Grade E-commerce + ERP System</div><br>
@@ -57,3 +58,6 @@ Optionally set `client/.env`:
 REACT_APP_API_BASE_URL=http://localhost:8000/api
 ```
 
+=======
+# ecommerce
+>>>>>>> e0974583bf32d0ee743946f695f91f9de963377e
