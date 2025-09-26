@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const baseURL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000/api';
+const baseURL = process.env.REACT_APP_API_BASE_URL || (process.env.NODE_ENV === 'production' ? '/api' : 'http://localhost:8000/api');
 
 export const api = axios.create({
   baseURL,
@@ -37,7 +37,7 @@ export const getRecommendations = () => api.get('/recommendations');
 
 // ERP base
 const erp = axios.create({
-  baseURL: (process.env.REACT_APP_API_BASE_URL || 'http://localhost:8000/api') + '/erp',
+  baseURL: (process.env.REACT_APP_API_BASE_URL || (process.env.NODE_ENV === 'production' ? '/api' : 'http://localhost:8000/api')) + '/erp',
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' }
 });

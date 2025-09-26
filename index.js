@@ -29,19 +29,27 @@ const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:3001',
   'http://127.0.0.1:3000',
-  'http://127.0.0.1:3001'
-];
-app.use(cors({
-  credentials: true,
-  origin: function(origin, callback) {
-    // allow requests with no origin (like mobile apps, curl)
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.indexOf(origin) !== -1) {
-      return callback(null, true);
+  'http://127.0.0.1:3001',
+  process.env.FRONTEND_ORIGIN || process.env.FRONTEND_URL || ''
+].filter(Boolean);
+
+if (process.env.NODE_ENV === 'production') {
+  // In production, serve same-origin (static client) and allow any origin header
+  // so that deployed frontend can call the API without CORS issues.
+  app.use(cors({ credentials: true, origin: true }));
+} else {
+  app.use(cors({
+    credentials: true,
+    origin: function(origin, callback) {
+      // allow requests with no origin (like mobile apps, curl)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.indexOf(origin) !== -1) {
+        return callback(null, true);
+      }
+      return callback(new Error('CORS not allowed from origin ' + origin), false);
     }
-    return callback(new Error('CORS not allowed from origin ' + origin), false);
-  }
-}));
+  }));
+}
 app.use('/api', router);
 app.use('/api/erp', erpRouter);
 
